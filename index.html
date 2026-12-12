@@ -90,17 +90,20 @@
     #p3f-equal{margin-top:12px}.p3f-result{margin-top:24px;padding:16px;background:#e8eedb;border-radius:10px;font-size:13px;line-height:1.9}.p3f-result p{margin:8px 0 0}
     .p3f-method{margin-top:22px;font-size:12px;line-height:1.95}.p3f-method summary{cursor:pointer;font-weight:600}.p3f-method .mono{overflow-wrap:anywhere;color:#435e22}
     @media(max-width:520px){#signal-dialog .control-grid{grid-template-columns:1fr;gap:20px}#signal-dialog .dialog-body{padding:18px}#signal-dialog .plot-footer{flex-wrap:wrap}}
-    .workshop-card{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;overflow:hidden;border-radius:var(--radius);border:1px solid var(--line);background:var(--paper);transition:box-shadow .2s}
+    .workshop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+    .workshop-card{display:flex;flex-direction:column;overflow:hidden;border-radius:var(--radius);border:1px solid var(--line);background:var(--paper);transition:box-shadow .2s}
     .workshop-card:hover{box-shadow:0 12px 32px #36402514}
-    .workshop-card img{width:100%;height:100%;object-fit:cover;display:block}
-    .workshop-intro{padding:clamp(25px,4vw,54px)}
+    .workshop-card img{width:100%;height:auto;aspect-ratio:8/5;display:block}
+    .workshop-intro{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:clamp(21px,2.25vw,32px)}
     .workshop-intro .mono{font-size:11px;letter-spacing:.08em;color:var(--accent-dark)}
-    .workshop-intro h3{font-size:clamp(26px,3vw,38px);margin:12px 0;letter-spacing:-1px}
-    .workshop-intro p{font-size:15px;color:#5a665e;line-height:1.95;margin:0 0 24px}
+    .workshop-intro h3{font-size:clamp(24px,2.25vw,30px);margin:9px 0;letter-spacing:-.5px}
+    .workshop-intro p{font-size:15px;color:#5a665e;line-height:1.85;margin:0 0 22px}
+    .workshop-intro .button{margin-top:auto}
     .workshop-card:hover .button{background:#405137}
     .desktop-nav a{white-space:nowrap}
     @media(min-width:761px) and (max-width:1020px){.header-inner{gap:18px}.desktop-nav{gap:clamp(12px,1.7vw,18px)}.header-github{padding:9px 12px}}
-    @media(max-width:760px){.workshop-card{grid-template-columns:1fr}.workshop-intro{padding:23px}.workshop-intro p{font-size:14px;margin-bottom:18px}.workshop-card img{height:auto}}
+    @media(max-width:960px){.workshop-grid{gap:18px}.workshop-intro p{font-size:14px;margin-bottom:18px}}
+    @media(max-width:739px){.workshop-grid{grid-template-columns:1fr;gap:24px}}
   </style>
   <style id="literature-styles">
     .literature-section{padding:35px 0 46px;border-top:1px solid var(--line)}
@@ -314,14 +317,24 @@
     </section>
     <section class="wrap works-section" id="workshop" aria-labelledby="workshop-title">
       <div class="section-heading"><div><span class="eyebrow mono">05 / CREATIVE WORKSHOP</span><h2 id="workshop-title">创意工坊</h2></div></div>
-      <a class="workshop-card" href="./xiaoxi/">
-        <img src="./xiaoxi/town.jpg" alt="背着书包的小狐狸来到小溪镇，桥对岸有一座风车" width="1280" height="800" loading="lazy">
-        <div class="workshop-intro"><span class="mono">三年级 · 3D 学习探险</span>
-          <h3>小溪镇</h3>
-          <p>陪小狐狸逛逛小镇。在书屋里读生字、练笔顺，到集市上摆积木、学分数，再去面包店听读和拼写英语单词。每走过一站，就离点亮风车更近一步。</p>
-          <span class="button">进入小溪镇<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-        </div>
-      </a>
+      <div class="workshop-grid">
+        <a class="workshop-card" href="./xiaoxi/">
+          <img src="./xiaoxi/town.jpg" alt="背着书包的小狐狸来到小溪镇，桥对岸有一座风车" width="1280" height="800" loading="lazy">
+          <div class="workshop-intro"><span class="mono">三年级 · 3D 学习探险</span>
+            <h3>小溪镇</h3>
+            <p>陪小狐狸逛逛小镇。在书屋里读生字、练笔顺，到集市上摆积木、学分数，再去面包店听读和拼写英语单词。每走过一站，就离点亮风车更近一步。</p>
+            <span class="button">进入小溪镇<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </div>
+        </a>
+        <a class="workshop-card" href="./orbita/">
+          <img src="./orbita/saturn.jpg" alt="星空中的土星与光环，画面下方排列着太阳系八大行星" width="1280" height="800" loading="lazy">
+          <div class="workshop-intro"><span class="mono">ORBITA · 3D 太阳系探索</span>
+            <h3>星际漫游</h3>
+            <p>从土星的光环出发，转动地球寻找夜晚的城市灯光，拉近视角看看木星的大红斑。切换到三维轨道视图，追踪八大行星的公转轨迹。</p>
+            <span class="button">开始漫游<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </div>
+        </a>
+      </div>
     </section>
     <section class="wrap contact-section" id="contact" aria-labelledby="contact-title"><div class="contact-panel"><div><span class="eyebrow mono">06 / GET IN TOUCH</span><h2 id="contact-title">欢迎交流文献与研究问题。</h2><p>如果你也关注 P3F 或压电 BAW 滤波器，欢迎分享论文、学习心得与合作想法。</p></div><div class="contact-actions"><a class="button" href="https://github.com/EthanW-17" target="_blank" rel="noopener noreferrer">查看我的 GitHub<svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a><button class="copy-button" id="copy-github" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>复制 GitHub 地址</button></div></div></section>
   </main>
