@@ -581,7 +581,72 @@ dialog.typing{max-height:var(--available);margin-block:auto;top:var(--screen-top
  .touch .write .penkeys button{min-height:44px}
  .touch .write .panel-body{padding-bottom:10px}
  .touch .write #activity{margin-top:8px}
-}</style></head>
+}
+.quick-five,.pack-link,.bonus-link{color:#81490d;background:#fff1cb;border:1px solid #f5d889;border-radius:16px}
+.quick-five,.pack-link{width:100%;min-height:49px;margin:0 0 17px;padding:11px 16px;gap:12px}
+.quick-five{justify-content:flex-start;text-align:left;font-size:18px}
+.quick-five span{flex:1}
+.quick-five .icon:first-child{font-size:23px}
+.quick-five small,.bonus-link small{display:block;font-size:14px;font-weight:500;line-height:1.5}
+.quick-five small{margin-top:3px}
+.bonus-link{display:flex;flex-direction:column;gap:3px;min-width:68px;font-size:16px;box-shadow:0 3px #f0dcb1}
+.quick-five:hover,.pack-link:hover,.bonus-link:hover{background:#ffe8aa}
+.pair-row{display:flex;gap:8px;min-width:0}
+.pair-row>.level{flex:1;min-width:0}
+.pair-row .level-name b{line-height:1.4}
+.course .pair-row .level-name small{overflow-wrap:anywhere}
+.course .quiz-top+.pack-link{margin:15px 0 0}
+.course .rule+.pack-link{margin:0 0 2px}
+.course .extra-page .level-name{min-width:0}
+.scene-line{border-radius:18px;padding:19px;margin:18px 0;background:var(--wash);font-weight:600;line-height:1.85;font-size:clamp(20px,4vw,26px);color:var(--base)}
+.scene-line b,.scene-line small{display:block;font-weight:500}
+.scene-line b{font-family:"Segoe UI",Arial,sans-serif;letter-spacing:.04em;margin-bottom:6px}
+.scene-line small{margin-top:9px;font-size:17px;color:#584b56}
+.scene-line .gap{border-bottom:3px solid var(--accent);margin:0 4px;background:#fffefa;border-radius:6px;padding:0 .22em}
+.scene-line[lang="en"] .gap:not(.filled){padding-inline:1em}
+.cloze .choose button{font-size:30px;min-height:68px}
+.hear .choose,.use .choose{grid-template-columns:1fr}
+.hear .choose button,.use .choose button{font-size:19px;padding:12px;line-height:1.5}
+.listenband{background:var(--wash);margin:16px 0;border-radius:20px;padding:18px}
+.listenband .secondary{background:white;padding-inline:28px}
+.pieces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pieces button{flex-direction:column;color:var(--base);background:white;padding:6px;box-shadow:0 3px #e2ddcd;border-radius:15px;border:2px solid #e6deca;gap:4px}
+.pieces svg,#partial svg{width:100%;aspect-ratio:1;height:auto}
+.pieces button.right{border-color:var(--accent);background:var(--wash)}
+.pieces button.bad{border-color:#dc8d68;opacity:.6}
+#partial{width:min(42vw,24dvh,194px);border:2px solid #d58364;margin:14px auto 0;border-radius:5px;background:white}
+.plan{width:115px;margin:12px auto;position:relative;font-size:15px;color:#185595}
+.plan strong{position:absolute;top:39%;left:104%;width:64px}
+.topgrid{display:grid;grid-template-columns:repeat(2,1fr);border-radius:10px;gap:3px;padding:3px;background:#8abce9}
+.topgrid span{font-size:23px;font-weight:bold;background:#c6e6ff;padding:9px 0;border-radius:7px}
+.topgrid .stack-2{background:#2776bd;color:white}
+.topgrid .stack-0{background:white;color:#607883}
+@media(max-width:530px){
+ .quick-five,.pack-link{padding:11px 9px;gap:6px;font-size:16px}
+ .quick-five small,.bonus-link small{font-size:12px}
+ .bonus-link{min-width:56px;font-size:14px;border-radius:14px}
+ .pair-row .level{gap:6px}
+ .pair-row .level-action{font-size:13px}
+ .scene-line{padding:14px}
+ .pieces{gap:6px}
+ .pieces button{padding:3px 2px}
+ .phrase{font-size:29px}
+ .hear .choose button,.use .choose button{font-size:17px}
+}
+@media(min-width:800px) and (max-width:1024px) {
+ .touch .pair-row .level .number{display:none}
+ .touch .pair-row .bonus-link{min-width:60px}
+}
+@media(min-width:600px) and (min-height:560px){
+ .touch .brush #partial{width:min(24dvh,220px)}
+ .touch .pieces{max-width:520px;margin:auto}
+ .touch .pieces button{min-height:118px}
+ .touch .quick-five,.touch .pack-link{font-size:18px}
+}
+
+.course .base-count{display:grid;grid-template-columns:auto auto;justify-items:center;gap:0 2px}
+.base-count small{grid-column:1/-1;font-size:12px;font-weight:500;line-height:1.5}
+.course .base-count .icon{width:12px}</style></head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
@@ -661,6 +726,6 @@ dialog.typing{max-height:var(--available);margin-block:auto;top:var(--screen-top
 <div id="toasts" role="status"></div>
 <div id="confetti" aria-hidden="true"></div>
 <script defer src="./strokes.js"></script>
-<script defer src="./game.js"></script>
+<script defer src="./game.js?v=practice1"></script>
 <script async src="./voices.js"></script>
 </body></html>
