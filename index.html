@@ -90,6 +90,17 @@
     #p3f-equal{margin-top:12px}.p3f-result{margin-top:24px;padding:16px;background:#e8eedb;border-radius:10px;font-size:13px;line-height:1.9}.p3f-result p{margin:8px 0 0}
     .p3f-method{margin-top:22px;font-size:12px;line-height:1.95}.p3f-method summary{cursor:pointer;font-weight:600}.p3f-method .mono{overflow-wrap:anywhere;color:#435e22}
     @media(max-width:520px){#signal-dialog .control-grid{grid-template-columns:1fr;gap:20px}#signal-dialog .dialog-body{padding:18px}#signal-dialog .plot-footer{flex-wrap:wrap}}
+    .workshop-card{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;overflow:hidden;border-radius:var(--radius);border:1px solid var(--line);background:var(--paper);transition:box-shadow .2s}
+    .workshop-card:hover{box-shadow:0 12px 32px #36402514}
+    .workshop-card img{width:100%;height:100%;object-fit:cover;display:block}
+    .workshop-intro{padding:clamp(25px,4vw,54px)}
+    .workshop-intro .mono{font-size:11px;letter-spacing:.08em;color:var(--accent-dark)}
+    .workshop-intro h3{font-size:clamp(26px,3vw,38px);margin:12px 0;letter-spacing:-1px}
+    .workshop-intro p{font-size:15px;color:#5a665e;line-height:1.95;margin:0 0 24px}
+    .workshop-card:hover .button{background:#405137}
+    .desktop-nav a{white-space:nowrap}
+    @media(min-width:761px) and (max-width:1020px){.header-inner{gap:18px}.desktop-nav{gap:clamp(12px,1.7vw,18px)}.header-github{padding:9px 12px}}
+    @media(max-width:760px){.workshop-card{grid-template-columns:1fr}.workshop-intro{padding:23px}.workshop-intro p{font-size:14px;margin-bottom:18px}.workshop-card img{height:auto}}
   </style>
   <style id="literature-styles">
     .literature-section{padding:35px 0 46px;border-top:1px solid var(--line)}
@@ -132,11 +143,11 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a href="#top" class="brand" aria-label="Ethan 首页"><svg class="brand-mark" aria-hidden="true"><use href="#i-star"/></svg><span class="brand-name">Ethan<span>.W17</span></span></a>
-      <nav class="desktop-nav" aria-label="主导航"><a href="#research">研究现状</a><a href="#literature">文献速览</a><a href="#about">关于</a><a href="#work">交互演示</a><a href="#contact">联系</a></nav>
+      <nav class="desktop-nav" aria-label="主导航"><a href="#research">研究现状</a><a href="#literature">文献速览</a><a href="#about">关于</a><a href="#work">交互演示</a><a href="#workshop">创意工坊</a><a href="#contact">联系</a></nav>
       <a class="header-github" href="https://github.com/EthanW-17" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub<svg class="icon" style="width:12px;height:12px" aria-hidden="true"><use href="#i-up-right"/></svg></a>
       <button class="menu-button" type="button" id="menu-button" aria-expanded="false" aria-controls="mobile-nav" aria-label="展开导航"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="手机导航" hidden><a href="#research">研究现状</a><a href="#literature">文献速览</a><a href="#about">关于</a><a href="#work">交互演示</a><a href="#contact">联系</a></nav>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="手机导航" hidden><a href="#research">研究现状</a><a href="#literature">文献速览</a><a href="#about">关于</a><a href="#work">交互演示</a><a href="#workshop">创意工坊</a><a href="#contact">联系</a></nav>
   </header>
   <main id="main">
     <section class="wrap hero" aria-labelledby="hero-title">
@@ -301,7 +312,18 @@
       </div>
       <p class="demo-caption"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>以上为网页交互示例，不代表 P3F 或 BAW 研究成果。P3F 为理想化一维教学模型，轨道为几何动画，笔记为示例文字。</p>
     </section>
-    <section class="wrap contact-section" id="contact" aria-labelledby="contact-title"><div class="contact-panel"><div><span class="eyebrow mono">05 / GET IN TOUCH</span><h2 id="contact-title">欢迎交流文献与研究问题。</h2><p>如果你也关注 P3F 或压电 BAW 滤波器，欢迎分享论文、学习心得与合作想法。</p></div><div class="contact-actions"><a class="button" href="https://github.com/EthanW-17" target="_blank" rel="noopener noreferrer">查看我的 GitHub<svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a><button class="copy-button" id="copy-github" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>复制 GitHub 地址</button></div></div></section>
+    <section class="wrap works-section" id="workshop" aria-labelledby="workshop-title">
+      <div class="section-heading"><div><span class="eyebrow mono">05 / CREATIVE WORKSHOP</span><h2 id="workshop-title">创意工坊</h2></div></div>
+      <a class="workshop-card" href="./xiaoxi/">
+        <img src="./xiaoxi/town.jpg" alt="背着书包的小狐狸来到小溪镇，桥对岸有一座风车" width="1280" height="800" loading="lazy">
+        <div class="workshop-intro"><span class="mono">三年级 · 3D 学习探险</span>
+          <h3>小溪镇</h3>
+          <p>陪小狐狸逛逛小镇。在书屋里读生字、练笔顺，到集市上摆积木、学分数，再去面包店听读和拼写英语单词。每走过一站，就离点亮风车更近一步。</p>
+          <span class="button">进入小溪镇<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
+    </section>
+    <section class="wrap contact-section" id="contact" aria-labelledby="contact-title"><div class="contact-panel"><div><span class="eyebrow mono">06 / GET IN TOUCH</span><h2 id="contact-title">欢迎交流文献与研究问题。</h2><p>如果你也关注 P3F 或压电 BAW 滤波器，欢迎分享论文、学习心得与合作想法。</p></div><div class="contact-actions"><a class="button" href="https://github.com/EthanW-17" target="_blank" rel="noopener noreferrer">查看我的 GitHub<svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a><button class="copy-button" id="copy-github" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>复制 GitHub 地址</button></div></div></section>
   </main>
   <footer class="site-footer"><div class="wrap footer-inner"><div class="footer-left"><span>© <span id="year">2026</span> Ethan.W17</span><span class="footer-dot" aria-hidden="true"></span><span>保持好奇，持续探索。</span></div><div class="footer-right"><span class="mono footer-demo">RESEARCH HOMEPAGE</span><a class="back-top" href="#top">回到顶部<svg class="icon" style="transform:rotate(-90deg)" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -408,7 +430,7 @@
     if ('IntersectionObserver' in window) {
       const nav = Array.from(document.querySelectorAll('.desktop-nav a'));
       const sectionObserver = new IntersectionObserver((entries) => { entries.forEach((entry) => { if (entry.isIntersecting) nav.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id)); }); }, {rootMargin:'-15% 0px -55% 0px'});
-      ['research','about','work','contact'].forEach((id) => sectionObserver.observe($(id)));
+      ['research','about','work','workshop','contact'].forEach((id) => sectionObserver.observe($(id)));
     }
     // 本地生成的点阵艺术：没有外部图片、脚本、字体或网络请求。
     const canvas = $('hero-canvas'); const context = canvas.getContext('2d');
