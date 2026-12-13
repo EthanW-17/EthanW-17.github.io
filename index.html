@@ -463,6 +463,18 @@
       transform:scale(1.08);background:var(--accent);color:#080a0f;
     }
     .cinema-play-btn svg{width:30px;height:30px;fill:currentColor;stroke:none;margin-left:4px}
+    .cinema-buffer{
+      position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+      opacity:0;visibility:hidden;transition:opacity .2s ease;
+      background:rgba(5,7,11,.28);
+    }
+    .cinema-stage.buffering .cinema-buffer{opacity:1;visibility:visible}
+    .cinema-buffer i{
+      width:44px;height:44px;border-radius:50%;
+      border:3px solid rgba(255,255,255,.16);border-top-color:var(--accent);
+      animation:spin .8s linear infinite;display:block;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
     .cinema-bar{
       padding:18px 24px 22px;display:grid;gap:14px;
       border-top:1px solid var(--line);
@@ -934,6 +946,7 @@
               <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
             </span>
           </div>
+          <div class="cinema-buffer" aria-hidden="true"><i></i></div>
         </div>
 
         <div class="cinema-bar" role="region" aria-label="视频播放控制栏">
@@ -963,9 +976,9 @@
           </div>
           <div class="cinema-specs" id="film-specs">
             <span>00:24</span>
-            <span>1920×900 宽银幕</span>
+            <span>1536×720 HD</span>
             <span>30 FPS</span>
-            <span>H.264 / AAC</span>
+            <span>流畅流式版 · 7.4 MB</span>
           </div>
         </div>
 
@@ -989,9 +1002,9 @@
           <button type="button" class="reel-card" data-film="2" aria-pressed="false">
             <span class="reel-thumb"><img src="./assets/video/zhejiang-arc-poster.jpg" alt="诗画浙江 · 同构弧线宣传片 封面" loading="lazy"><span class="reel-dur">00:23</span></span>
             <span class="reel-info">
-              <span class="reel-idx">FILM 03 · 60 FPS</span>
+              <span class="reel-idx">FILM 03 · ARC EDITION</span>
               <strong>诗画浙江 · 同构弧线</strong>
-              <small>同构弧线转场 · 60 帧高清宣传片</small>
+              <small>同构弧线转场 · 流畅高清版</small>
             </span>
           </button>
           <button type="button" class="reel-card" data-film="3" aria-pressed="false">
@@ -1288,7 +1301,8 @@
       document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
     }
 
-    // Motion Screening Theater Player (3-Film Interactive Playlist)
+    // Motion Screening Theater Player (4-Film Streaming Playlist)
+    let videoPlaying = false;
     const FILMS = [
       {
         src: './assets/video/china.mp4',
@@ -1297,7 +1311,7 @@
         kicker: 'FILM 01 · CHINA',
         title: '中国 · 山河',
         desc: '从琉璃瓷瓶入画的一镜山河：青绿仙鹤、秋枫长城、宫阙灯火与浦江烟花在瓶身流转收束。',
-        specs: ['00:24', '1920×900 宽银幕', '30 FPS', 'H.264 / AAC'],
+        specs: ['00:24', '1536×720 HD', '30 FPS', '流畅流式版 · 7.4 MB'],
         chapters: [
           { t: 0, label: '瓷瓶入画' },
           { t: 3.2, label: '青绿山水' },
@@ -1313,7 +1327,7 @@
         kicker: 'FILM 02 · ZHEJIANG',
         title: '诗画浙江',
         desc: '以圆弧转场串联江南百景：乌镇拱桥、乌篷船、龙泉青瓷、东阳木雕、越剧凤冠、云和梯田与钱塘夜色。',
-        specs: ['00:23', '1920×1080 FHD', '30 FPS', 'H.264 / AAC'],
+        specs: ['00:23', '1280×720 HD', '30 FPS', '流畅流式版 · 6.7 MB'],
         chapters: [
           { t: 0, label: '江南水乡' },
           { t: 5.0, label: '匠心风物' },
@@ -1326,10 +1340,10 @@
         src: './assets/video/zhejiang-arc.mp4',
         poster: './assets/video/zhejiang-arc-poster.jpg',
         duration: 23.20,
-        kicker: 'FILM 03 · 60 FPS ARC EDITION',
+        kicker: 'FILM 03 · ARC EDITION',
         title: '诗画浙江 · 同构弧线',
-        desc: '60 帧全片同构弧线转场宣传片：西湖断桥、龙泉龙窑、云和梯田、钱塘大潮、泰顺廊桥、东阳木雕与奥体大莲花一气呵成。',
-        specs: ['00:23', '1920×1080 FHD', '60 FPS', 'H.264 / AAC'],
+        desc: '全片同构弧线转场宣传片：西湖断桥、龙泉龙窑、云和梯田、钱塘大潮、泰顺廊桥、东阳木雕与奥体大莲花一气呵成。',
+        specs: ['00:23', '1280×720 HD', '30 FPS', '流畅流式版 · 6.0 MB'],
         chapters: [
           { t: 0, label: '西湖断桥' },
           { t: 3.0, label: '龙泉龙窑' },
@@ -1345,7 +1359,7 @@
         kicker: 'FILM 04 · 鸡同鸭讲',
         title: '鸡腿保卫战',
         desc: '三人大头舞台轻喜剧动画短片：从鸡腿突遭偷袭、小鸡小鸭空中缠斗，到萨克斯爆吹反击与终场神反转，一分钟高能节奏。',
-        specs: ['01:01', '1280×720 HD', '24 FPS', 'H.264 / AAC'],
+        specs: ['01:01', '1280×720 HD', '24 FPS', '流畅流式版 · 13 MB'],
         chapters: [
           { t: 0, label: '幕启开场' },
           { t: 11.8, label: '鸡腿遇袭' },
@@ -1403,6 +1417,7 @@
       currentFilmIdx = ((idx % FILMS.length) + FILMS.length) % FILMS.length;
       const film = FILMS[currentFilmIdx];
       video.pause();
+      stage.classList.remove('buffering');
       video.src = film.src;
       video.poster = film.poster;
       video.currentTime = 0;
@@ -1415,15 +1430,19 @@
       renderFilmChapters(film);
       syncVideoUI();
       if (autoPlay) {
+        video.preload = 'auto';
+        stage.classList.add('buffering');
         video.load();
-        video.play().catch(() => {});
+        video.play().catch(() => { stage.classList.remove('buffering'); });
         playChime(currentFilmIdx + 2, 0.45);
       }
     }
     function syncVideoUI() {
       const film = FILMS[currentFilmIdx];
       const playing = !video.paused && !video.ended;
+      videoPlaying = playing;
       stage.classList.toggle('playing', playing);
+      if (!playing) stage.classList.remove('buffering');
       btnPlay.textContent = playing ? '❚❚ 暂停' : '▶ 播放';
       const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : film.duration;
       seekInput.max = dur.toFixed(2);
@@ -1440,7 +1459,9 @@
     }
     function toggleVideoPlay() {
       if (video.paused || video.ended) {
-        video.play().catch(() => {});
+        video.preload = 'auto';
+        if (video.readyState < 3) stage.classList.add('buffering');
+        video.play().catch(() => { stage.classList.remove('buffering'); });
       } else {
         video.pause();
       }
@@ -1470,9 +1491,23 @@
       if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
       else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
     });
+    video.addEventListener('waiting', () => { if (!video.paused) stage.classList.add('buffering'); });
+    ['playing', 'canplay', 'seeked', 'pause', 'ended', 'error'].forEach((ev) => {
+      video.addEventListener(ev, () => stage.classList.remove('buffering'));
+    });
     ['play', 'pause', 'ended', 'timeupdate', 'loadedmetadata'].forEach((ev) => {
       video.addEventListener(ev, syncVideoUI);
     });
+    // Smart proximity preload: start buffering initial frames when scrolling near #cinema
+    if ('IntersectionObserver' in window) {
+      const preloadObs = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          video.preload = 'auto';
+          preloadObs.disconnect();
+        }
+      }, { rootMargin: '450px 0px' });
+      preloadObs.observe($('cinema'));
+    }
     loadFilm(0, false);
 
     // =========================================================================
@@ -1548,7 +1583,7 @@
       // ---------------------------------------------------------------------
       // 1. Custom GLSL Morphing Liquid-Metal Core Sculpture
       // ---------------------------------------------------------------------
-      const coreGeo = new THREE.IcosahedronGeometry(1.36, 48);
+      const coreGeo = new THREE.IcosahedronGeometry(1.36, 32);
       const coreUniforms = {
         uTime: { value: 0 },
         uForm: { value: 0 },
@@ -2104,7 +2139,7 @@
 
       function animate(now) {
         requestAnimationFrame(animate);
-        if (document.hidden) { lastTs = now; return; }
+        if (document.hidden || videoPlaying) { lastTs = now; return; }
         const dt = Math.min(0.05, (now - lastTs) / 1000);
         lastTs = now;
 
