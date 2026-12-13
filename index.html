@@ -508,12 +508,12 @@
       padding:4px 10px;border-radius:7px;background:rgba(255,255,255,.04);border:1px solid var(--line);
     }
     .cinema-playlist{
-      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
       padding:18px 22px 22px;border-top:1px solid var(--line);
       background:rgba(6,9,14,.62);
     }
     .reel-card{
-      display:grid;grid-template-columns:116px 1fr;gap:14px;align-items:center;
+      display:grid;grid-template-columns:128px 1fr;gap:14px;align-items:center;
       text-align:left;padding:10px;border-radius:16px;
       background:rgba(255,255,255,.03);border:1px solid var(--line);
       transition:border-color .22s,background .22s,transform .22s,box-shadow .22s;
@@ -549,7 +549,7 @@
       display:block;font-size:11.5px;color:var(--muted);
       white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     }
-    @media(max-width:960px){
+    @media(max-width:760px){
       .cinema-playlist{grid-template-columns:1fr;padding:14px}
       .reel-card{grid-template-columns:108px 1fr;gap:12px}
     }
@@ -920,10 +920,10 @@
     <section class="wrap section" id="cinema" aria-labelledby="cinema-heading">
       <div class="sec-head reveal">
         <div>
-          <span class="sec-eyebrow">03 / MOTION SCREENING · 3 FILMS</span>
+          <span class="sec-eyebrow">03 / MOTION SCREENING · 4 FILMS</span>
           <h2 id="cinema-heading">影像放映厅</h2>
         </div>
-        <p class="sec-sub">三部风格迥异的原创影像作品——一镜国风山河、圆弧转场江南与舞台轻喜剧动画，支持选片切换、章节直达与全屏观影。</p>
+        <p class="sec-sub">四部风格迥异的原创影像作品——一镜国风山河、两版圆弧转场诗画江南与舞台轻喜剧动画，支持选片切换、章节直达与全屏观影。</p>
       </div>
 
       <div class="cinema-shell interactive-panel reveal">
@@ -983,13 +983,21 @@
             <span class="reel-info">
               <span class="reel-idx">FILM 02 · ZHEJIANG</span>
               <strong>诗画浙江</strong>
-              <small>圆弧转场 · 江南人文风物</small>
+              <small>参考配乐版 · 江南人文风物</small>
             </span>
           </button>
           <button type="button" class="reel-card" data-film="2" aria-pressed="false">
+            <span class="reel-thumb"><img src="./assets/video/zhejiang-arc-poster.jpg" alt="诗画浙江 · 同构弧线宣传片 封面" loading="lazy"><span class="reel-dur">00:23</span></span>
+            <span class="reel-info">
+              <span class="reel-idx">FILM 03 · 60 FPS</span>
+              <strong>诗画浙江 · 同构弧线</strong>
+              <small>同构弧线转场 · 60 帧高清宣传片</small>
+            </span>
+          </button>
+          <button type="button" class="reel-card" data-film="3" aria-pressed="false">
             <span class="reel-thumb"><img src="./assets/video/drumstick-poster.jpg" alt="鸡同鸭讲 · 鸡腿保卫战 封面" loading="lazy"><span class="reel-dur">01:01</span></span>
             <span class="reel-info">
-              <span class="reel-idx">FILM 03 · COMEDY</span>
+              <span class="reel-idx">FILM 04 · COMEDY</span>
               <strong>鸡腿保卫战</strong>
               <small>鸡同鸭讲 · 舞台轻喜剧动画</small>
             </span>
@@ -1315,10 +1323,26 @@
         ]
       },
       {
+        src: './assets/video/zhejiang-arc.mp4',
+        poster: './assets/video/zhejiang-arc-poster.jpg',
+        duration: 23.20,
+        kicker: 'FILM 03 · 60 FPS ARC EDITION',
+        title: '诗画浙江 · 同构弧线',
+        desc: '60 帧全片同构弧线转场宣传片：西湖断桥、龙泉龙窑、云和梯田、钱塘大潮、泰顺廊桥、东阳木雕与奥体大莲花一气呵成。',
+        specs: ['00:23', '1920×1080 FHD', '60 FPS', 'H.264 / AAC'],
+        chapters: [
+          { t: 0, label: '西湖断桥' },
+          { t: 3.0, label: '龙泉龙窑' },
+          { t: 8.0, label: '钱塘大潮' },
+          { t: 13.0, label: '东阳木雕' },
+          { t: 18.0, label: '山海大莲花' }
+        ]
+      },
+      {
         src: './assets/video/drumstick-defense.mp4',
         poster: './assets/video/drumstick-poster.jpg',
         duration: 61.01,
-        kicker: 'FILM 03 · 鸡同鸭讲',
+        kicker: 'FILM 04 · 鸡同鸭讲',
         title: '鸡腿保卫战',
         desc: '三人大头舞台轻喜剧动画短片：从鸡腿突遭偷袭、小鸡小鸭空中缠斗，到萨克斯爆吹反击与终场神反转，一分钟高能节奏。',
         specs: ['01:01', '1280×720 HD', '24 FPS', 'H.264 / AAC'],
