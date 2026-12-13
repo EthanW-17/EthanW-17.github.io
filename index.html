@@ -507,6 +507,52 @@
       font-family:var(--font-mono);font-size:11px;color:var(--muted);
       padding:4px 10px;border-radius:7px;background:rgba(255,255,255,.04);border:1px solid var(--line);
     }
+    .cinema-playlist{
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+      padding:18px 22px 22px;border-top:1px solid var(--line);
+      background:rgba(6,9,14,.62);
+    }
+    .reel-card{
+      display:grid;grid-template-columns:116px 1fr;gap:14px;align-items:center;
+      text-align:left;padding:10px;border-radius:16px;
+      background:rgba(255,255,255,.03);border:1px solid var(--line);
+      transition:border-color .22s,background .22s,transform .22s,box-shadow .22s;
+    }
+    .reel-card:hover{
+      border-color:var(--line-strong);background:rgba(255,255,255,.06);transform:translateY(-2px);
+    }
+    .reel-card[aria-pressed="true"]{
+      border-color:var(--accent);background:var(--accent-dim);
+      box-shadow:0 10px 28px -12px var(--accent-glow);
+    }
+    .reel-thumb{
+      position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;
+      background:#05070b;border:1px solid rgba(255,255,255,.1);
+    }
+    .reel-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+    .reel-card:hover .reel-thumb img{transform:scale(1.06)}
+    .reel-dur{
+      position:absolute;right:5px;bottom:5px;
+      font-family:var(--font-mono);font-size:9.5px;color:#fff;
+      padding:2px 6px;border-radius:5px;background:rgba(6,8,12,.8);
+    }
+    .reel-info{min-width:0}
+    .reel-idx{
+      display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;
+      color:var(--accent);margin-bottom:3px;
+    }
+    .reel-info strong{
+      display:block;font-size:14px;font-weight:600;color:#fff;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px;
+    }
+    .reel-info small{
+      display:block;font-size:11.5px;color:var(--muted);
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    @media(max-width:960px){
+      .cinema-playlist{grid-template-columns:1fr;padding:14px}
+      .reel-card{grid-template-columns:108px 1fr;gap:12px}
+    }
 
     /* Section 04: Interactive 3D Sculpture Studio */
     .studio-section{
@@ -874,15 +920,15 @@
     <section class="wrap section" id="cinema" aria-labelledby="cinema-heading">
       <div class="sec-head reveal">
         <div>
-          <span class="sec-eyebrow">03 / MOTION SCREENING</span>
+          <span class="sec-eyebrow">03 / MOTION SCREENING · 3 FILMS</span>
           <h2 id="cinema-heading">影像放映厅</h2>
         </div>
-        <p class="sec-sub">在三维光影之外，点亮一块幕布——支持章节直达、倍速切换与全屏观影的原创短片展映。</p>
+        <p class="sec-sub">三部风格迥异的原创影像作品——一镜国风山河、圆弧转场江南与舞台轻喜剧动画，支持选片切换、章节直达与全屏观影。</p>
       </div>
 
       <div class="cinema-shell interactive-panel reveal">
         <div class="cinema-stage" id="cinema-stage">
-          <video id="featured-video" src="./assets/video/drumstick-defense.mp4" poster="./assets/video/drumstick-poster.jpg" preload="metadata" playsinline></video>
+          <video id="featured-video" src="./assets/video/china.mp4" poster="./assets/video/china-poster.jpg" preload="metadata" playsinline></video>
           <div class="cinema-play-overlay" aria-hidden="true">
             <span class="cinema-play-btn">
               <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
@@ -893,18 +939,15 @@
         <div class="cinema-bar" role="region" aria-label="视频播放控制栏">
           <div class="cinema-scrubber-row">
             <button type="button" class="pill-btn" id="vid-play" aria-label="播放或暂停视频">▶ 播放</button>
-            <input type="range" class="cinema-range" id="vid-seek" min="0" max="61.01" step="0.05" value="0" aria-label="拖动视频进度条">
-            <span class="cinema-time" id="vid-time">00:00 / 01:01</span>
+            <input type="range" class="cinema-range" id="vid-seek" min="0" max="24.00" step="0.05" value="0" aria-label="拖动视频进度条">
+            <span class="cinema-time" id="vid-time">00:00 / 00:24</span>
           </div>
 
           <div class="cinema-controls-row">
-            <div class="cinema-chapters" role="group" aria-label="精彩片段快速跳转">
-              <button type="button" class="chapter-btn active" data-seek="0"><span>00:00</span>幕启开场</button>
-              <button type="button" class="chapter-btn" data-seek="11.8"><span>00:12</span>鸡腿遇袭</button>
-              <button type="button" class="chapter-btn" data-seek="31.0"><span>00:31</span>鸡鸭对决</button>
-              <button type="button" class="chapter-btn" data-seek="52.8"><span>00:53</span>终极彩蛋</button>
-            </div>
+            <div class="cinema-chapters" id="cinema-chapters" role="group" aria-label="精彩片段快速跳转"></div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <button type="button" class="pill-btn" id="vid-prev" aria-label="切换上一部影片">‹ 上一片</button>
+              <button type="button" class="pill-btn" id="vid-next" aria-label="切换下一部影片">下一片 ›</button>
               <button type="button" class="pill-btn" id="vid-mute" aria-pressed="false" aria-label="静音或取消静音">声音：开</button>
               <button type="button" class="pill-btn" id="vid-rate" aria-label="切换播放倍速">1.0×</button>
               <button type="button" class="pill-btn" id="vid-full" aria-label="全屏播放视频">全屏观影 ↗</button>
@@ -914,16 +957,43 @@
 
         <div class="cinema-meta-strip">
           <div>
-            <span class="exhibit-meta">SHORT FILM · 鸡同鸭讲</span>
-            <h3>鸡腿保卫战</h3>
-            <p>三人大头舞台轻喜剧动画短片：从鸡腿突遭偷袭、小鸡小鸭空中缠斗，到萨克斯爆吹反击与终场神反转，一分钟高能节奏。</p>
+            <span class="exhibit-meta" id="film-kicker">FILM 01 · CHINA</span>
+            <h3 id="film-title">中国 · 山河</h3>
+            <p id="film-desc">从琉璃瓷瓶入画的一镜山河：青绿仙鹤、秋枫长城、宫阙灯火与浦江烟花在瓶身流转收束。</p>
           </div>
-          <div class="cinema-specs">
-            <span>01:01</span>
-            <span>1280×720 HD</span>
-            <span>24 FPS</span>
+          <div class="cinema-specs" id="film-specs">
+            <span>00:24</span>
+            <span>1920×900 宽银幕</span>
+            <span>30 FPS</span>
             <span>H.264 / AAC</span>
           </div>
+        </div>
+
+        <div class="cinema-playlist" id="cinema-playlist" role="group" aria-label="选择放映影片">
+          <button type="button" class="reel-card" data-film="0" aria-pressed="true">
+            <span class="reel-thumb"><img src="./assets/video/china-poster.jpg" alt="中国 · 山河 封面" loading="lazy"><span class="reel-dur">00:24</span></span>
+            <span class="reel-info">
+              <span class="reel-idx">FILM 01 · CHINA</span>
+              <strong>中国 · 山河</strong>
+              <small>瓷瓶入画 · 宽银幕国风短片</small>
+            </span>
+          </button>
+          <button type="button" class="reel-card" data-film="1" aria-pressed="false">
+            <span class="reel-thumb"><img src="./assets/video/zhejiang-poster.jpg" alt="诗画浙江 封面" loading="lazy"><span class="reel-dur">00:23</span></span>
+            <span class="reel-info">
+              <span class="reel-idx">FILM 02 · ZHEJIANG</span>
+              <strong>诗画浙江</strong>
+              <small>圆弧转场 · 江南人文风物</small>
+            </span>
+          </button>
+          <button type="button" class="reel-card" data-film="2" aria-pressed="false">
+            <span class="reel-thumb"><img src="./assets/video/drumstick-poster.jpg" alt="鸡同鸭讲 · 鸡腿保卫战 封面" loading="lazy"><span class="reel-dur">01:01</span></span>
+            <span class="reel-info">
+              <span class="reel-idx">FILM 03 · COMEDY</span>
+              <strong>鸡腿保卫战</strong>
+              <small>鸡同鸭讲 · 舞台轻喜剧动画</small>
+            </span>
+          </button>
         </div>
       </div>
     </section>
@@ -1210,7 +1280,57 @@
       document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
     }
 
-    // Motion Screening Theater Player
+    // Motion Screening Theater Player (3-Film Interactive Playlist)
+    const FILMS = [
+      {
+        src: './assets/video/china.mp4',
+        poster: './assets/video/china-poster.jpg',
+        duration: 24.0,
+        kicker: 'FILM 01 · CHINA',
+        title: '中国 · 山河',
+        desc: '从琉璃瓷瓶入画的一镜山河：青绿仙鹤、秋枫长城、宫阙灯火与浦江烟花在瓶身流转收束。',
+        specs: ['00:24', '1920×900 宽银幕', '30 FPS', 'H.264 / AAC'],
+        chapters: [
+          { t: 0, label: '瓷瓶入画' },
+          { t: 3.2, label: '青绿山水' },
+          { t: 8.0, label: '秋枫长城' },
+          { t: 12.0, label: '宫阙灯火' },
+          { t: 16.0, label: '浦江烟花' }
+        ]
+      },
+      {
+        src: './assets/video/zhejiang.mp4',
+        poster: './assets/video/zhejiang-poster.jpg',
+        duration: 23.17,
+        kicker: 'FILM 02 · ZHEJIANG',
+        title: '诗画浙江',
+        desc: '以圆弧转场串联江南百景：乌镇拱桥、乌篷船、龙泉青瓷、东阳木雕、越剧凤冠、云和梯田与钱塘夜色。',
+        specs: ['00:23', '1920×1080 FHD', '30 FPS', 'H.264 / AAC'],
+        chapters: [
+          { t: 0, label: '江南水乡' },
+          { t: 5.0, label: '匠心风物' },
+          { t: 11.0, label: '山海茶韵' },
+          { t: 16.0, label: '现代钱塘' },
+          { t: 20.0, label: '诗画落款' }
+        ]
+      },
+      {
+        src: './assets/video/drumstick-defense.mp4',
+        poster: './assets/video/drumstick-poster.jpg',
+        duration: 61.01,
+        kicker: 'FILM 03 · 鸡同鸭讲',
+        title: '鸡腿保卫战',
+        desc: '三人大头舞台轻喜剧动画短片：从鸡腿突遭偷袭、小鸡小鸭空中缠斗，到萨克斯爆吹反击与终场神反转，一分钟高能节奏。',
+        specs: ['01:01', '1280×720 HD', '24 FPS', 'H.264 / AAC'],
+        chapters: [
+          { t: 0, label: '幕启开场' },
+          { t: 11.8, label: '鸡腿遇袭' },
+          { t: 31.0, label: '鸡鸭对决' },
+          { t: 52.8, label: '终极彩蛋' }
+        ]
+      }
+    ];
+
     const video = $('featured-video');
     const stage = $('cinema-stage');
     const btnPlay = $('vid-play');
@@ -1219,29 +1339,77 @@
     const btnMute = $('vid-mute');
     const btnRate = $('vid-rate');
     const btnFull = $('vid-full');
-    const chapterBtns = Array.from(document.querySelectorAll('.chapter-btn[data-seek]'));
+    const chaptersWrap = $('cinema-chapters');
+    const reelCards = Array.from(document.querySelectorAll('.reel-card[data-film]'));
     const RATES = [1, 1.25, 1.5, 0.75];
     let rateIdx = 0;
+    let currentFilmIdx = 0;
+    let chapterBtns = [];
 
     function fmtTime(sec) {
       const s = Math.max(0, Math.floor(sec || 0));
       return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
     }
+    function renderFilmChapters(film) {
+      chaptersWrap.innerHTML = '';
+      chapterBtns = film.chapters.map((ch, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chapter-btn' + (idx === 0 ? ' active' : '');
+        b.dataset.seek = String(ch.t);
+        b.innerHTML = `<span>${fmtTime(ch.t)}</span>${ch.label}`;
+        b.addEventListener('click', () => {
+          const target = Number(b.dataset.seek);
+          const jumpAndPlay = () => {
+            video.currentTime = target;
+            if (video.paused) video.play().catch(() => {});
+            syncVideoUI();
+          };
+          if (video.readyState >= 1) jumpAndPlay();
+          else {
+            video.addEventListener('loadedmetadata', jumpAndPlay, { once: true });
+            video.load();
+          }
+        });
+        chaptersWrap.appendChild(b);
+        return b;
+      });
+    }
+    function loadFilm(idx, autoPlay = false) {
+      currentFilmIdx = ((idx % FILMS.length) + FILMS.length) % FILMS.length;
+      const film = FILMS[currentFilmIdx];
+      video.pause();
+      video.src = film.src;
+      video.poster = film.poster;
+      video.currentTime = 0;
+      video.playbackRate = RATES[rateIdx];
+      $('film-kicker').textContent = film.kicker;
+      $('film-title').textContent = film.title;
+      $('film-desc').textContent = film.desc;
+      $('film-specs').innerHTML = film.specs.map((s) => `<span>${s}</span>`).join('');
+      reelCards.forEach((c) => c.setAttribute('aria-pressed', String(Number(c.dataset.film) === currentFilmIdx)));
+      renderFilmChapters(film);
+      syncVideoUI();
+      if (autoPlay) {
+        video.load();
+        video.play().catch(() => {});
+        playChime(currentFilmIdx + 2, 0.45);
+      }
+    }
     function syncVideoUI() {
+      const film = FILMS[currentFilmIdx];
       const playing = !video.paused && !video.ended;
       stage.classList.toggle('playing', playing);
       btnPlay.textContent = playing ? '❚❚ 暂停' : '▶ 播放';
-      const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 61.01;
+      const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : film.duration;
       seekInput.max = dur.toFixed(2);
       seekInput.value = Math.min(dur, video.currentTime || 0).toFixed(2);
       timeLabel.textContent = `${fmtTime(video.currentTime)} / ${fmtTime(dur)}`;
-      // Highlight current chapter
       let activeChap = chapterBtns[0];
       chapterBtns.forEach((b) => {
         if ((video.currentTime || 0) >= Number(b.dataset.seek) - 0.15) activeChap = b;
       });
       chapterBtns.forEach((b) => b.classList.toggle('active', b === activeChap));
-      // Duck ambient synth drone while video plays
       if (audioCtx && ambientGain && soundEnabled) {
         ambientGain.gain.setTargetAtTime(playing ? 0.0 : 0.05, audioCtx.currentTime, 0.18);
       }
@@ -1255,24 +1423,14 @@
     }
     stage.addEventListener('click', toggleVideoPlay);
     btnPlay.addEventListener('click', toggleVideoPlay);
+    $('vid-prev').addEventListener('click', () => loadFilm(currentFilmIdx - 1, true));
+    $('vid-next').addEventListener('click', () => loadFilm(currentFilmIdx + 1, true));
+    reelCards.forEach((card) => {
+      card.addEventListener('click', () => loadFilm(Number(card.dataset.film), true));
+    });
     seekInput.addEventListener('input', () => {
       video.currentTime = Number(seekInput.value);
       syncVideoUI();
-    });
-    chapterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = Number(btn.dataset.seek);
-        const jumpAndPlay = () => {
-          video.currentTime = target;
-          if (video.paused) video.play().catch(() => {});
-          syncVideoUI();
-        };
-        if (video.readyState >= 1) jumpAndPlay();
-        else {
-          video.addEventListener('loadedmetadata', jumpAndPlay, { once: true });
-          video.load();
-        }
-      });
     });
     btnMute.addEventListener('click', () => {
       video.muted = !video.muted;
@@ -1291,7 +1449,7 @@
     ['play', 'pause', 'ended', 'timeupdate', 'loadedmetadata'].forEach((ev) => {
       video.addEventListener(ev, syncVideoUI);
     });
-    syncVideoUI();
+    loadFilm(0, false);
 
     // =========================================================================
     // REAL-TIME THREE.JS KINETIC 3D ENGINE
