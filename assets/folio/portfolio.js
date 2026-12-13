@@ -290,6 +290,8 @@ function loadFilm(idx, autoPlay = false) {
   renderFilmChapters(film);
   syncVideoUI();
   if (autoPlay) {
+    // On narrow screens the film list sits below the entire player.
+    stage.scrollIntoView({block:'nearest',behavior:'instant'});
     video.preload = 'auto';
     stage.classList.add('buffering');
     video.load();
@@ -411,9 +413,9 @@ function refresh() {
 
 function draw() {
   sculpture.angles = [
-    -.56 + pitch + leanY + .14*sin(time*.54),
-    .09 + yaw + leanX + .25*sin(time*.4),
-    .12 + .28*sin(time*.32)
+    -.56 + pitch + leanY + .14*Math.sin(time*.54),
+    .09 + yaw + leanX + .25*Math.sin(time*.4),
+    .12 + .28*Math.sin(time*.32)
   ];
   const pulse = Math.sin(Math.PI*pulseLife);
   const burst = Math.sin(Math.PI*burstLife);

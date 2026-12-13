@@ -143,6 +143,7 @@ h1 span,#contact-heading span {background:var(--spectrum);background-clip:text;-
 #hero-stage {inset:6% 0 10%}
 .glow {
   position:absolute;inset:0;pointer-events:none;opacity:.58;
+  mask-image:radial-gradient(ellipse closest-side,black 62%,transparent);
   background:radial-gradient(ellipse at 35% 62%,#383ac85e,transparent 46%),
              radial-gradient(ellipse at 65% 36%,var(--accent-glow),transparent 54%);
 }
@@ -176,8 +177,8 @@ h1 span,#contact-heading span {background:var(--spectrum);background-clip:text;-
 :is(.screening,.paused) .orbit i,:is(.screening,.paused) .stars,:is(.screening,.paused) .mouse::after {animation-play-state:paused}
 
 /* Portfolio sections */
-.section {padding:clamp(75px,8.5vw,140px) 0;border-top:1px solid var(--line)}
-.sec-head {display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:42px}
+.section {padding:clamp(40px,6vh,80px) 0 clamp(70px,7vw,110px);border-top:1px solid var(--line)}
+.sec-head {display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:clamp(24px,4vh,42px)}
 .sec-eyebrow {color:var(--accent);letter-spacing:.12em}
 h2 {font-size:clamp(36px,4vw,68px);line-height:1.25;letter-spacing:-.04em;margin-top:13px;font-weight:700}
 .sec-sub {max-width:33em;font-size:15px;line-height:1.85;color:var(--muted);text-wrap:pretty}
@@ -248,7 +249,7 @@ h2 {font-size:clamp(36px,4vw,68px);line-height:1.25;letter-spacing:-.04em;margin
   font-size:13.8px;line-height:1.82;color:var(--ink-soft);margin:0 0 22px;
 }
 .exhibit-foot{
-  margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:auto;display:flex;align-items:flex-start;flex-direction:column;justify-content:space-between;gap:12px;flex-wrap:wrap;
   padding-top:16px;border-top:1px solid var(--line);
 }
 .exhibit-specs{display:flex;flex-wrap:wrap;gap:5px}
@@ -488,7 +489,6 @@ html:has(#viewer[open]) {overflow:hidden}
   .sound-state {display:none}
   .art {right:-5.5%}
   .exhibit-body {padding:19px}
-  .exhibit-card .exhibit-foot {align-items:flex-start;flex-direction:column}
   .exhibit-specs span {font-size:10px;padding:3px 6px}
   .sec-sub {max-width:46%}
   .cinema-playlist {gap:10px;padding:15px}
@@ -552,7 +552,7 @@ html:has(#viewer[open]) {overflow:hidden}
   .number b {font-size:13px}
   .number i {width:22px}
   .divider {margin:0 6px 0 12px}
-  .section {padding:60px 0}
+  .section {padding:34px 0 56px}
   .sec-head {display:block;margin-bottom:26px}
   .sec-sub {margin-top:14px;max-width:100%;font-size:14px}
   .sec-eyebrow {font-size:10px}
@@ -580,6 +580,11 @@ html:has(#viewer[open]) {overflow:hidden}
   .contact-actions .round {width:46px;height:46px}
   .site-footer {font-size:12px;gap:15px;flex-wrap:wrap}
   .site-footer div {order:1;width:100%;justify-content:start}
+}
+@media(max-width:430px) {
+  .cinema-controls-row>div:last-child {width:100%}
+  .cinema-controls-row .pill-btn {flex:1 0 28%;min-height:40px;padding-inline:4px}
+  #vid-prev,#vid-next {flex-basis:45%}
 }
 @media(max-width:390px) {
   .form-title {margin:0 9px}
