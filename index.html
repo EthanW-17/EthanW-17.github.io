@@ -429,7 +429,86 @@
     }
     .exhibit-card:hover .exhibit-launch{background:var(--accent-2);transform:translateX(2px)}
 
-    /* Section 03: Interactive 3D Sculpture Studio */
+    /* Section 03: Motion Screening Theater */
+    .cinema-shell{
+      border-radius:28px;overflow:hidden;
+      background:rgba(10,14,22,.86);
+      border:1px solid var(--line-strong);
+      backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+      box-shadow:0 32px 90px -24px rgba(0,0,0,.92),0 0 56px -28px var(--accent-glow);
+    }
+    .cinema-stage{
+      position:relative;aspect-ratio:16/9;background:#05070b;overflow:hidden;
+      cursor:pointer;
+    }
+    .cinema-stage video{
+      display:block;width:100%;height:100%;object-fit:contain;background:#05070b;
+    }
+    .cinema-play-overlay{
+      position:absolute;inset:0;display:grid;place-items:center;
+      background:radial-gradient(circle at 50% 50%,rgba(6,8,12,.22),rgba(6,8,12,.58));
+      transition:opacity .28s ease,visibility .28s ease;
+    }
+    .cinema-stage.playing .cinema-play-overlay{opacity:0;visibility:hidden;pointer-events:none}
+    .cinema-play-btn{
+      width:84px;height:84px;border-radius:50%;
+      display:grid;place-items:center;
+      background:rgba(10,14,22,.76);color:var(--accent-2);
+      border:1.5px solid var(--accent);
+      backdrop-filter:blur(14px);
+      box-shadow:0 0 0 10px var(--accent-dim),0 18px 44px rgba(0,0,0,.65);
+      transition:transform .25s cubic-bezier(.22,1,.36,1),background .2s,color .2s;
+    }
+    .cinema-stage:hover .cinema-play-btn{
+      transform:scale(1.08);background:var(--accent);color:#080a0f;
+    }
+    .cinema-play-btn svg{width:30px;height:30px;fill:currentColor;stroke:none;margin-left:4px}
+    .cinema-bar{
+      padding:18px 24px 22px;display:grid;gap:14px;
+      border-top:1px solid var(--line);
+      background:linear-gradient(180deg,rgba(14,19,29,.88),rgba(9,12,19,.96));
+    }
+    .cinema-scrubber-row{
+      display:flex;align-items:center;gap:14px;
+    }
+    .cinema-time{
+      font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft);
+      white-space:nowrap;min-width:86px;font-variant-numeric:tabular-nums;
+    }
+    .cinema-range{
+      flex:1;accent-color:var(--accent);cursor:pointer;margin:0;height:6px;
+    }
+    .cinema-controls-row{
+      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    }
+    .cinema-chapters{
+      display:flex;align-items:center;flex-wrap:wrap;gap:6px;
+    }
+    .chapter-btn{
+      padding:6px 12px;border-radius:99px;font-size:12px;color:var(--ink-soft);
+      background:rgba(255,255,255,.04);border:1px solid var(--line);
+      display:inline-flex;align-items:center;gap:6px;transition:all .18s;
+    }
+    .chapter-btn span{font-family:var(--font-mono);font-size:10.5px;color:var(--accent)}
+    .chapter-btn:hover,.chapter-btn.active{
+      border-color:var(--accent);background:var(--accent-dim);color:var(--accent-2);
+    }
+    .cinema-meta-strip{
+      display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;
+      padding:22px 26px 24px;border-top:1px solid var(--line);
+    }
+    .cinema-meta-strip h3{
+      font-family:var(--font-display);font-size:clamp(22px,2.4vw,28px);
+      font-weight:700;margin:0 0 6px;color:#fff;
+    }
+    .cinema-meta-strip p{font-size:14px;color:var(--ink-soft);margin:0;max-width:620px;line-height:1.8}
+    .cinema-specs{display:flex;flex-wrap:wrap;gap:7px}
+    .cinema-specs span{
+      font-family:var(--font-mono);font-size:11px;color:var(--muted);
+      padding:4px 10px;border-radius:7px;background:rgba(255,255,255,.04);border:1px solid var(--line);
+    }
+
+    /* Section 04: Interactive 3D Sculpture Studio */
     .studio-section{
       min-height:100svh;
       display:flex;flex-direction:column;justify-content:space-between;
@@ -574,6 +653,12 @@
       .studio-viewport-spacer{min-height:220px}
       .studio-deck{padding:16px}
       .exhibit-body{padding:22px 20px 24px}
+      .cinema-shell{border-radius:20px}
+      .cinema-play-btn{width:64px;height:64px}
+      .cinema-play-btn svg{width:24px;height:24px}
+      .cinema-bar{padding:14px 14px 16px}
+      .cinema-meta-strip{padding:18px 16px 20px}
+      .cinema-chapters{width:100%}
     }
     @media(prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
@@ -619,6 +704,7 @@
         <nav class="nav-links" aria-label="主导航">
           <a href="#hero" class="active">空间序幕</a>
           <a href="#workshop">创意工坊</a>
+          <a href="#cinema">影像放映</a>
           <a href="#studio">3D 雕刻台</a>
           <a href="#contact">连接</a>
         </nav>
@@ -646,8 +732,9 @@
       <nav class="mobile-drawer" id="mobile-drawer" aria-label="手机导航" hidden>
         <a href="#hero">01 · 空间序幕</a>
         <a href="#workshop">02 · 创意工坊</a>
-        <a href="#studio">03 · 3D 雕刻台</a>
-        <a href="#contact">04 · 连接</a>
+        <a href="#cinema">03 · 影像放映</a>
+        <a href="#studio">04 · 3D 雕刻台</a>
+        <a href="#contact">05 · 连接</a>
         <a href="https://github.com/EthanW-17" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
     </div>
@@ -783,11 +870,69 @@
       </div>
     </section>
 
-    <!-- Section 03: Live Interactive 3D Sculpture Lab -->
+    <!-- Section 03: Motion Screening Theater -->
+    <section class="wrap section" id="cinema" aria-labelledby="cinema-heading">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-eyebrow">03 / MOTION SCREENING</span>
+          <h2 id="cinema-heading">影像放映厅</h2>
+        </div>
+        <p class="sec-sub">在三维光影之外，点亮一块幕布——支持章节直达、倍速切换与全屏观影的原创短片展映。</p>
+      </div>
+
+      <div class="cinema-shell interactive-panel reveal">
+        <div class="cinema-stage" id="cinema-stage">
+          <video id="featured-video" src="./assets/video/drumstick-defense.mp4" poster="./assets/video/drumstick-poster.jpg" preload="metadata" playsinline></video>
+          <div class="cinema-play-overlay" aria-hidden="true">
+            <span class="cinema-play-btn">
+              <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="cinema-bar" role="region" aria-label="视频播放控制栏">
+          <div class="cinema-scrubber-row">
+            <button type="button" class="pill-btn" id="vid-play" aria-label="播放或暂停视频">▶ 播放</button>
+            <input type="range" class="cinema-range" id="vid-seek" min="0" max="61.01" step="0.05" value="0" aria-label="拖动视频进度条">
+            <span class="cinema-time" id="vid-time">00:00 / 01:01</span>
+          </div>
+
+          <div class="cinema-controls-row">
+            <div class="cinema-chapters" role="group" aria-label="精彩片段快速跳转">
+              <button type="button" class="chapter-btn active" data-seek="0"><span>00:00</span>幕启开场</button>
+              <button type="button" class="chapter-btn" data-seek="11.8"><span>00:12</span>鸡腿遇袭</button>
+              <button type="button" class="chapter-btn" data-seek="31.0"><span>00:31</span>鸡鸭对决</button>
+              <button type="button" class="chapter-btn" data-seek="52.8"><span>00:53</span>终极彩蛋</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <button type="button" class="pill-btn" id="vid-mute" aria-pressed="false" aria-label="静音或取消静音">声音：开</button>
+              <button type="button" class="pill-btn" id="vid-rate" aria-label="切换播放倍速">1.0×</button>
+              <button type="button" class="pill-btn" id="vid-full" aria-label="全屏播放视频">全屏观影 ↗</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cinema-meta-strip">
+          <div>
+            <span class="exhibit-meta">SHORT FILM · 鸡同鸭讲</span>
+            <h3>鸡腿保卫战</h3>
+            <p>三人大头舞台轻喜剧动画短片：从鸡腿突遭偷袭、小鸡小鸭空中缠斗，到萨克斯爆吹反击与终场神反转，一分钟高能节奏。</p>
+          </div>
+          <div class="cinema-specs">
+            <span>01:01</span>
+            <span>1280×720 HD</span>
+            <span>24 FPS</span>
+            <span>H.264 / AAC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Live Interactive 3D Sculpture Lab -->
     <section class="wrap studio-section" id="studio" aria-labelledby="studio-heading">
       <div class="studio-header reveal">
         <div>
-          <span class="sec-eyebrow">03 / INTERACTIVE 3D PLAYGROUND</span>
+          <span class="sec-eyebrow">04 / INTERACTIVE 3D PLAYGROUND</span>
           <h2 id="studio-heading">3D 实时雕刻实验台</h2>
         </div>
         <div class="studio-telemetry interactive-panel">
@@ -848,11 +993,11 @@
       </div>
     </section>
 
-    <!-- Section 04: Contact Portal -->
+    <!-- Section 05: Contact Portal -->
     <section class="wrap contact-section" id="contact" aria-labelledby="contact-heading">
       <div class="contact-monolith interactive-panel reveal">
         <div>
-          <span class="sec-eyebrow">04 / CONNECT WITH ETHAN</span>
+          <span class="sec-eyebrow">05 / CONNECT WITH ETHAN</span>
           <h2 id="contact-heading">持续打磨有趣的交互与三维实验。</h2>
           <p>这里是 Ethan（@EthanW-17）的个人数字空间与创意工坊。如果你喜欢这些 3D 互动项目，或者有好玩的灵感与合作想法，欢迎在 GitHub 上交流。</p>
         </div>
@@ -1041,7 +1186,7 @@
 
     // Scroll reveal + active nav
     const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
-    const sections = ['hero', 'workshop', 'studio', 'contact'].map((id) => $(id));
+    const sections = ['hero', 'workshop', 'cinema', 'studio', 'contact'].map((id) => $(id));
     if ('IntersectionObserver' in window) {
       const revObs = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -1064,6 +1209,89 @@
     } else {
       document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
     }
+
+    // Motion Screening Theater Player
+    const video = $('featured-video');
+    const stage = $('cinema-stage');
+    const btnPlay = $('vid-play');
+    const seekInput = $('vid-seek');
+    const timeLabel = $('vid-time');
+    const btnMute = $('vid-mute');
+    const btnRate = $('vid-rate');
+    const btnFull = $('vid-full');
+    const chapterBtns = Array.from(document.querySelectorAll('.chapter-btn[data-seek]'));
+    const RATES = [1, 1.25, 1.5, 0.75];
+    let rateIdx = 0;
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+    function syncVideoUI() {
+      const playing = !video.paused && !video.ended;
+      stage.classList.toggle('playing', playing);
+      btnPlay.textContent = playing ? '❚❚ 暂停' : '▶ 播放';
+      const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 61.01;
+      seekInput.max = dur.toFixed(2);
+      seekInput.value = Math.min(dur, video.currentTime || 0).toFixed(2);
+      timeLabel.textContent = `${fmtTime(video.currentTime)} / ${fmtTime(dur)}`;
+      // Highlight current chapter
+      let activeChap = chapterBtns[0];
+      chapterBtns.forEach((b) => {
+        if ((video.currentTime || 0) >= Number(b.dataset.seek) - 0.15) activeChap = b;
+      });
+      chapterBtns.forEach((b) => b.classList.toggle('active', b === activeChap));
+      // Duck ambient synth drone while video plays
+      if (audioCtx && ambientGain && soundEnabled) {
+        ambientGain.gain.setTargetAtTime(playing ? 0.0 : 0.05, audioCtx.currentTime, 0.18);
+      }
+    }
+    function toggleVideoPlay() {
+      if (video.paused || video.ended) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    }
+    stage.addEventListener('click', toggleVideoPlay);
+    btnPlay.addEventListener('click', toggleVideoPlay);
+    seekInput.addEventListener('input', () => {
+      video.currentTime = Number(seekInput.value);
+      syncVideoUI();
+    });
+    chapterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = Number(btn.dataset.seek);
+        const jumpAndPlay = () => {
+          video.currentTime = target;
+          if (video.paused) video.play().catch(() => {});
+          syncVideoUI();
+        };
+        if (video.readyState >= 1) jumpAndPlay();
+        else {
+          video.addEventListener('loadedmetadata', jumpAndPlay, { once: true });
+          video.load();
+        }
+      });
+    });
+    btnMute.addEventListener('click', () => {
+      video.muted = !video.muted;
+      btnMute.setAttribute('aria-pressed', String(video.muted));
+      btnMute.textContent = video.muted ? '声音：关' : '声音：开';
+    });
+    btnRate.addEventListener('click', () => {
+      rateIdx = (rateIdx + 1) % RATES.length;
+      video.playbackRate = RATES[rateIdx];
+      btnRate.textContent = RATES[rateIdx].toFixed(RATES[rateIdx] % 1 === 0 ? 1 : 2) + '×';
+    });
+    btnFull.addEventListener('click', () => {
+      if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
+      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    });
+    ['play', 'pause', 'ended', 'timeupdate', 'loadedmetadata'].forEach((ev) => {
+      video.addEventListener(ev, syncVideoUI);
+    });
+    syncVideoUI();
 
     // =========================================================================
     // REAL-TIME THREE.JS KINETIC 3D ENGINE
@@ -1734,30 +1962,35 @@
         coreUniforms.uTime.value = clockTime;
         pUniforms.uTime.value = clockTime;
 
-        // Scroll choreography targets
+        // Scroll choreography targets (Hero -> Workshop -> Cinema -> 3D Studio -> Contact)
         const s = state.scrollProgress;
         const isWide = window.innerWidth > 960;
         const inCinema = document.body.classList.contains('cinema-mode');
         if (inCinema) {
           desiredPos.set(0, 0, 0);
           desiredCam.set(0, 0, isWide ? 5.2 : 6.4);
-        } else if (s < 0.34) {
+        } else if (s < 0.26) {
           // Hero -> Workshop
-          const k = s / 0.34;
+          const k = s / 0.26;
           desiredPos.set(
             isWide ? 1.95 * (1 - k) - 1.35 * k : 0,
             isWide ? 0.08 - k * 0.22 : 0.65 * (1 - k) - 0.1 * k,
-            isWide ? -0.35 - k * 1.15 : -1.4 - k * 0.8
+            isWide ? -0.35 - k * 1.35 : -1.4 - k * 0.9
           );
-          desiredCam.set(0, 0, (isWide ? 6.15 : 7.6) + k * 1.35);
-        } else if (s < 0.78) {
-          // Workshop -> 3D Studio (dead center close-up!)
-          const k = (s - 0.34) / 0.44;
-          desiredPos.set(isWide ? -1.35 * (1 - k) : 0, -0.14 + k * 0.32, (isWide ? -1.5 : -2.2) * (1 - k));
-          desiredCam.set(0, 0, (isWide ? 7.5 : 8.95) - k * (isWide ? 2.25 : 2.15));
+          desiredCam.set(0, 0, (isWide ? 6.15 : 7.6) + k * 1.55);
+        } else if (s < 0.56) {
+          // Workshop -> Motion Screening (receded softly behind theater frame)
+          const k = (s - 0.26) / 0.30;
+          desiredPos.set(isWide ? -1.35 + k * 2.55 : 0, -0.14 + k * 0.24, isWide ? -1.7 - k * 0.5 : -2.3);
+          desiredCam.set(0, 0, (isWide ? 7.7 : 9.15) + k * 0.5);
+        } else if (s < 0.84) {
+          // Motion Screening -> 3D Studio (dead center close-up!)
+          const k = (s - 0.56) / 0.28;
+          desiredPos.set(isWide ? 1.2 * (1 - k) : 0, 0.1 + k * 0.08, (isWide ? -2.2 : -2.3) * (1 - k));
+          desiredCam.set(0, 0, (isWide ? 8.2 : 9.65) - k * (isWide ? 2.95 : 2.85));
         } else {
           // 3D Studio -> Contact eclipse overview
-          const k = (s - 0.78) / 0.22;
+          const k = (s - 0.84) / 0.16;
           desiredPos.set(0, 0.18 + k * 0.65, -k * 1.2);
           desiredCam.set(0, k * 1.15, (isWide ? 5.25 : 6.8) + k * 1.6);
         }
