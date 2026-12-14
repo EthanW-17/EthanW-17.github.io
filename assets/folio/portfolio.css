@@ -184,9 +184,10 @@ h2 {font-size:clamp(36px,4vw,68px);line-height:1.25;letter-spacing:-.04em;margin
 .sec-sub {max-width:33em;font-size:15px;line-height:1.85;color:var(--muted);text-wrap:pretty}
 /* Section 02: Creative Workshop — 3D Tilt Flagship Exhibits */
 .workshop-grid{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,30px);
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(16px,2vw,30px);
 }
 .exhibit-card{
+  grid-column:span 2;
   position:relative;display:flex;flex-direction:column;
   border-radius:var(--radius);overflow:hidden;
   background:rgba(18,18,32,.82);
@@ -197,6 +198,7 @@ h2 {font-size:clamp(36px,4vw,68px);line-height:1.25;letter-spacing:-.04em;margin
   transition:transform .18s ease-out,border-color .28s ease,box-shadow .28s ease;
 
 }
+.exhibit-card.exhibit-wide{grid-column:span 3}
 .exhibit-card:hover{
   border-color:color-mix(in srgb,var(--accent) 55%,rgba(255,255,255,.2));
   box-shadow:0 36px 88px -22px rgba(0,0,0,.95),0 0 42px -18px var(--accent-glow);
@@ -211,6 +213,7 @@ h2 {font-size:clamp(36px,4vw,68px);line-height:1.25;letter-spacing:-.04em;margin
   position:relative;aspect-ratio:16/10;overflow:hidden;
   border-bottom:1px solid var(--line);background:#0c1118;
 }
+.exhibit-card.exhibit-wide .exhibit-media{aspect-ratio:16/9}
 .exhibit-media img{
   width:100%;height:100%;object-fit:cover;display:block;
   transition:transform .65s cubic-bezier(.22,1,.36,1),filter .4s ease;
@@ -558,6 +561,8 @@ html:has(#viewer[open]) {overflow:hidden}
   .sec-eyebrow {font-size:10px}
   h2 {font-size:33px;margin-top:9px}
   .workshop-grid {grid-template-columns:1fr;gap:22px}
+  .exhibit-card,.exhibit-card.exhibit-wide {grid-column:auto}
+  .exhibit-card.exhibit-wide .exhibit-media {aspect-ratio:16/10}
   .exhibit-body {padding:22px}
   .exhibit-body p {font-size:14px}
   .exhibit-card .exhibit-foot {flex-direction:row;align-items:center}
